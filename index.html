@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohida Odilbekova | Frontend Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --primary-dark: #3a5ce5;
+            --secondary-color: #6c757d;
+            --dark-color: #222;
+            --light-color: #f8f9fa;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9fafc;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header va Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--dark-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            left: 0;
+            bottom: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .tagline {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(74, 108, 247, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #f5f7ff;
+            transform: translateY(-3px);
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--primary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--secondary-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .skill-tag {
+            background-color: #eef2ff;
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+        
+        .project-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .project-info p {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .tech-tag {
+            background-color: #f1f3f9;
+            color: #555;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .project-link {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        
+        .project-link:hover {
+            color: var(--primary-dark);
+            gap: 8px;
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #4a6cf7 0%, #3a5ce5 100%);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: var(--dark-color);
+        }
+        
+        .contact-details {
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #eef2ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background-color: #eef2ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .back-to-top {
+            background-color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .back-to-top:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile Navigation */
+        @media (max-width: 992px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        /* Project Image Container */
+        .project-img-container {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        /* Project Counter */
+        .project-counter {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+        }
+        
+        .counter-number {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Mohida<span>Developer</span></a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#about">Men haqimda</a></li>
+                    <li><a href="#projects">Loyihalar</a></li>
+                    <li><a href="#contact">Bog'lanish</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Mohida Odilbekova" class="profile-img">
+                <div class="tagline">Frontend Developer</div>
+                <h1>Mohida Odilbekova</h1>
+                <p>HTML, CSS va JavaScript yordamida interaktiv, zamonaviy va foydalanuvchilar uchun qulay veb-saytlar yarataman. Har bir loyihada kod sifatiga va foydalanuvchi tajribasiga alohida e'tibor beraman.</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-code"></i> Loyihalarimni ko'rish
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-paper-plane"></i> Bog'lanish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>👩‍💻 Men haqimda</h2>
+                <p>Mening ko'nikmalarim, tajribam va veb-dasturlashga bo'lgan ishtiyoqim haqida</p>
+            </div>
+            
+            <div class="about-content fade-in">
+                <div class="about-text">
+                    <h3>Frontend dasturlash bilan qanday tanishdim</h3>
+                    <p>Veb-dasturlashga qizigishim 2020-yilda boshlangan. Dastlab HTML va CSS o'rganib, oddiy sahifalar yasay boshladim. Keyinchalik JavaScript bilan tanishib, interaktiv veb-ilovalar yaratishga kirishdim.</p>
+                    <p>Hozirda turli loyihalar ustida ishlab, o'z bilim va ko'nikmalarimni oshirib bormoqda. Har bir yangi loyihada yangi texnologiyalar va usullarni o'rganishga harakat qilaman.</p>
+                    
+                    <div class="skills">
+                        <span class="skill-tag"><i class="fab fa-html5"></i> HTML5</span>
+                        <span class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+                        <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
+                        <span class="skill-tag"><i class="fab fa-git-alt"></i> Git</span>
+                        <span class="skill-tag"><i class="fas fa-mobile-alt"></i> Responsive Design</span>
+                        <span class="skill-tag"><i class="fas fa-paint-brush"></i> UI/UX Asoslari</span>
+                    </div>
+                </div>
+                
+                <div class="about-stats">
+                    <h3>Mening statistikam</h3>
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <h3 id="projectCount">0</h3>
+                            <p>Loyihalar</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>3+</h3>
+                            <p>Yillik tajriba</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>100%</h3>
+                            <p>Mijozlar mamnuniyati</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 id="codeLines">0</h3>
+                            <p>Qator kod</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>📁 Mening loyihalarim</h2>
+                <p>Yaratgan eng so'nggi va eng yaxshi veb-loyihalarim</p>
+            </div>
+            
+            <div class="project-counter fade-in">
+                Hozirda jami <span class="counter-number">5</span> ta loyiha mavjud
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card fade-in">
+                    <div class="project-img-container">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Portfolio loyihasi" class="project-img">
+                    </div>
+                    <div class="project-info">
+                        <h3>Shaxsiy Portfolio</h3>
+                        <p>Bu sahifada men haqimda umumiy ma'lumotlar, ko'nikmalarim va kontaktlar joylashgan. Zamonaviy va interaktiv dizayn.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Responsive</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://mohiiodilbekova-ctrl.github.io/portfolio/" target="_blank" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                            <a href="#" class="project-link" onclick="showProjectDetails(0)">
+                                <i class="fas fa-info-circle"></i> Batafsil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card fade-in">
+                    <div class="project-img-container">
+                        <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="O'quv Jadvali" class="project-img">
+                    </div>
+                    <div class="project-info">
+                        <h3>O'quv Jadvali</h3>
+                        <p>O'quvchilar uchun haftalik dars jadvalini ko'rsatishga mo'ljallangan web sahifa. Interaktiv va foydali.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">UI Design</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://mohiiodilbekova-ctrl.github.io/1chisayt/" target="_blank" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                            <a href="#" class="project-link" onclick="showProjectDetails(1)">
+                                <i class="fas fa-info-circle"></i> Batafsil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card fade-in">
+                    <div class="project-img-container">
+                        <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Maktab menyusi" class="project-img">
+                    </div>
+                    <div class="project-info">
+                        <h3>Maktab Oshxonasi Menyusi</h3>
+                        <p>Maktab oshxonasi uchun haftalik ovqatlar menyusini ko'rsatish sahifasi. Samarali va chiroyli interfeys.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">Flexbox</span>
+                            <span class="tech-tag">Grid</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://mohiiodilbekova-ctrl.github.io/3-sayt/" target="_blank" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                            <a href="#" class="project-link" onclick="showProjectDetails(2)">
+                                <i class="fas fa-info-circle"></i> Batafsil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card fade-in">
+                    <div class="project-img-container">
+                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Kutubxona katalogi" class="project-img">
+                    </div>
+                    <div class="project-info">
+                        <h3>Interaktiv Kutubxona Katalogi</h3>
+                        <p>Kitoblarni filtrlash va tartiblash uchun mo'ljallangan demo katalog. Qidiruv va filtr funksiyalari bilan.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Filtering</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://mohiiodilbekova-ctrl.github.io/4-sayt/" target="_blank" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                            <a href="#" class="project-link" onclick="showProjectDetails(3)">
+                                <i class="fas fa-info-circle"></i> Batafsil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card fade-in">
+                    <div class="project-img-container">
+                        <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Reyting tizimi" class="project-img">
+                    </div>
+                    <div class="project-info">
+                        <h3>O'quvchilar Reyting Tizimi</h3>
+                        <p>O'quvchilarning fanlar bo'yicha baholarini hisoblash va reyting chiqarish tizimi. Muhim ma'lumotlarni saqlash imkoniyati.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">LocalStorage</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://mohiiodilbekova-ctrl.github.io/5chi/" target="_blank" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Demo
+                            </a>
+                            <a href="#" class="project-link" onclick="showProjectDetails(4)">
+                                <i class="fas fa-info-circle"></i> Batafsil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>📞 Bog'lanish</h2>
+                <p>Men bilan bog'laning yoki loyiha uchun taklif qiling</p>
+            </div>
+            
+            <div class="contact-container fade-in">
+                <div class="contact-info">
+                    <h3>Men bilan bog'lanish</h3>
+                    <p>Har qanday loyiha, taklif yoki savollar bo'yicha menga murojaat qilishingiz mumkin. Men sizning xabaringizga 24 soat ichida javob beraman.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>mohida.dev@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Manzil</h4>
+                                <p>Toshkent, O'zbekistan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Telefon</h4>
+                                <p>+998 90 123 45 67</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://github.com/mohiiodilbekova-ctrl" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Xabar qoldiring</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Ismingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email manzilingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="5" placeholder="Xabaringiz..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Xabarni yuborish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#home" class="back-to-top">
+                    <i class="fas fa-chevron-up"></i>
+                </a>
+                <p>© 2026 Mohida Odilbekova | Barcha huquqlar himoyalangan</p>
+                <p>Frontend Developer Portfolio</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Project Details Modal (Hidden by default) -->
+    <div id="projectModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center;">
+        <div style="background: white; width: 90%; max-width: 700px; border-radius: 10px; padding: 30px; position: relative; max-height: 90vh; overflow-y: auto;">
+            <button onclick="closeProjectDetails()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; color: #666; cursor: pointer;">&times;</button>
+            <h2 id="modalTitle" style="margin-bottom: 20px; color: #4a6cf7;"></h2>
+            <div id="modalContent"></div>
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <a id="modalDemoLink" href="#" target="_blank" class="btn btn-primary">Demo ni ko'rish</a>
+                <button onclick="closeProjectDetails()" class="btn btn-secondary">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elementlari
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const themeToggle = document.getElementById('themeToggle');
+        const contactForm = document.getElementById('contactForm');
+        const projectCount = document.getElementById('projectCount');
+        const codeLines = document.getElementById('codeLines');
+        
+        // Loyihalar ma'lumotlari
+        const projects = [
+            {
+                title: "Shaxsiy Portfolio",
+                description: "Bu loyihada men o'zim haqimda ma'lumot beruvchi, zamonaviy va interaktiv portfolio sahifasini yaratdim. Saytda animatsiyalar, interaktiv elementlar va moslashuvchan dizayn qo'llanilgan.",
+                features: [
+                    "Moslashuvchan va zamonaviy dizayn",
+                    "Interaktiv animatsiyalar",
+                    "Loyihalar galereyasi",
+                    "Kontakt formasi",
+                    "Dark/Light tema"
+                ],
+                technologies: ["HTML5", "CSS3", "JavaScript", "Font Awesome", "Google Fonts"],
+                demoLink: "https://mohiiodilbekova-ctrl.github.io/portfolio/",
+                githubLink: "#"
+            },
+            {
+                title: "O'quv Jadvali",
+                description: "O'quvchilar va o'qituvchilar uchun haftalik dars jadvalini ko'rsatish va boshqarish imkonini beruvchi veb-ilova. Dars vaqtlari, xonalar va fanlar haqida ma'lumotlar mavjud.",
+                features: [
+                    "Haftalik dars jadvali ko'rinishi",
+                    "Dars vaqtlari bilan ishlash",
+                    "Mobil qurilmalar uchun optimallashtirilgan",
+                    "Foydalanuvchi uchun qulay interfeys"
+                ],
+                technologies: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
+                demoLink: "https://mohiiodilbekova-ctrl.github.io/1chisayt/",
+                githubLink: "#"
+            },
+            {
+                title: "Maktab Oshxonasi Menyusi",
+                description: "Maktab oshxonasi uchun haftalik ovqatlar menyusini ko'rsatuvchi veb-sahifa. Har bir kun uchun ovqatlar ro'yxati, narxlari va kaloriyalari keltirilgan.",
+                features: [
+                    "Haftalik menyu ko'rinishi",
+                    "Ovqat tarkibi haqida ma'lumot",
+                    "Narxlar va kaloriyalar jadvali",
+                    "Chiroyli va tushunarli dizayn"
+                ],
+                technologies: ["HTML5", "CSS3", "Flexbox", "CSS Grid"],
+                demoLink: "https://mohiiodilbekova-ctrl.github.io/3-sayt/",
+                githubLink: "#"
+            },
+            {
+                title: "Interaktiv Kutubxona Katalogi",
+                description: "Kitoblar bazasini boshqarish va qidirish imkonini beruvchi interaktiv kutubxona katalogi. Kitoblarni muallif, janr, nashr yili bo'yicha filtrlash mumkin.",
+                features: [
+                    "Kitoblar bazasini boshqarish",
+                    "Kengaytirilgan qidiruv va filtr",
+                    "Kitoblar haqida batafsil ma'lumot",
+                    "Foydalanuvchi interfeysi"
+                ],
+                technologies: ["HTML5", "CSS3", "JavaScript", "Array Methods", "DOM Manipulation"],
+                demoLink: "https://mohiiodilbekova-ctrl.github.io/4-sayt/",
+                githubLink: "#"
+            },
+            {
+                title: "O'quvchilar Reyting Tizimi",
+                description: "O'quvchilarning fanlar bo'yicha baholarini kiritish, hisoblash va natijalarni reyting shaklida chiqarish imkonini beruvchi tizim. Ma'lumotlar brauzer xotirasida saqlanadi.",
+                features: [
+                    "O'quvchilar ma'lumotlarini kiritish",
+                    "O'rtacha ballarni hisoblash",
+                    "Reyting tizimi",
+                    "Ma'lumotlarni mahalliy xotirada saqlash",
+                    "Statistika ko'rsatish"
+                ],
+                technologies: ["HTML5", "CSS3", "JavaScript", "LocalStorage", "Array Sorting"],
+                demoLink: "https://mohiiodilbekova-ctrl.github.io/5chi/",
+                githubLink: "#"
+            }
+        ];
+        
+        // Mobil menyuni boshqarish
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Tema almashish
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                themeToggle.setAttribute('title', 'Light mode');
+                document.documentElement.style.setProperty('--primary-color', '#6c8eff');
+                document.documentElement.style.setProperty('--dark-color', '#f8f9fa');
+                document.documentElement.style.setProperty('--light-color', '#121212');
+                document.body.style.backgroundColor = '#121212';
+                document.body.style.color = '#f8f9fa';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                themeToggle.setAttribute('title', 'Dark mode');
+                document.documentElement.style.setProperty('--primary-color', '#4a6cf7');
+                document.documentElement.style.setProperty('--dark-color', '#222');
+                document.documentElement.style.setProperty('--light-color', '#f8f9fa');
+                document.body.style.backgroundColor = '#f9fafc';
+                document.body.style.color = '#333';
+            }
+        });
+        
+        // Kontakt formasi
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Bu yerda haqiqiy backendga yuborish logikasi bo'lishi kerak
+            // Hozircha faqat simulyatsiya
+            alert(`Rahmat, ${name}! Xabaringiz qabul qilindi. Tez orada siz bilan bog'lanaman.`);
+            contactForm.reset();
+        });
+        
+        // Scroll animatsiyalari
+        function checkScroll() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // Statistikani yangilash (animatsiya bilan)
+        function updateStats() {
+            // Loyihalar soni
+            let count = 0;
+            const projectCountInterval = setInterval(() => {
+                projectCount.textContent = count;
+                count++;
+                if (count > projects.length) clearInterval(projectCountInterval);
+            }, 200);
+            
+            // Kod qatorlari soni
+            let lines = 0;
+            const linesCountInterval = setInterval(() => {
+                codeLines.textContent = lines;
+                lines += 100;
+                if (lines > 2500) clearInterval(linesCountInterval);
+            }, 10);
+        }
+        
+        // Loyiha tafsilotlarini ko'rsatish
+        function showProjectDetails(index) {
+            const project = projects[index];
+            const modal = document.getElementById('projectModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            const modalDemoLink = document.getElementById('modalDemoLink');
+            
+            modalTitle.textContent = project.title;
+            modalDemoLink.href = project.demoLink;
+            
+            let contentHTML = `
+                <p><strong>Tavsif:</strong> ${project.description}</p>
+                
+                <h3 style="margin-top: 20px;">Xususiyatlar:</h3>
+                <ul style="margin-bottom: 20px;">
+            `;
+            
+            project.features.forEach(feature => {
+                contentHTML += `<li>${feature}</li>`;
+            });
+            
+            contentHTML += `
+                </ul>
+                
+                <h3>Ishlatilgan texnologiyalar:</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+            `;
+            
+            project.technologies.forEach(tech => {
+                contentHTML += `<span class="tech-tag">${tech}</span>`;
+            });
+            
+            contentHTML += `</div>`;
+            
+            modalContent.innerHTML = contentHTML;
+            modal.style.display = 'flex';
+        }
+        
+        // Loyiha tafsilotlarini yopish
+        function closeProjectDetails() {
+            document.getElementById('projectModal').style.display = 'none';
+        }
+        
+        // Dastlabki sozlashlar
+        window.addEventListener('load', () => {
+            // Statistikani yangilash
+            updateStats();
+            
+            // Scroll animatsiyalari
+            checkScroll();
+            window.addEventListener('scroll', checkScroll);
+            
+            // Mobil menyu yopish
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // Tugmalarga hover effektlari
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+        
+        // Formalar uchun qo'shimcha CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            .form-group {
+                margin-bottom: 20px;
+            }
+            
+            .form-group input, .form-group textarea {
+                width: 100%;
+                padding: 12px 15px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                font-size: 1rem;
+                transition: var(--transition);
+                font-family: inherit;
+            }
+            
+            .form-group input:focus, .form-group textarea:focus {
+                border-color: var(--primary-color);
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+            }
+            
+            .dark-theme .form-group input, 
+            .dark-theme .form-group textarea {
+                background-color: #222;
+                border-color: #444;
+                color: #f8f9fa;
+            }
+            
+            .dark-theme .project-card {
+                background-color: #222;
+                color: #f8f9fa;
+            }
+            
+            .dark-theme .project-info h3,
+            .dark-theme .project-info p {
+                color: #f8f9fa;
+            }
+            
+            .dark-theme .tech-tag {
+                background-color: #333;
+                color: #ddd;
+            }
+            
+            .dark-theme .section-title h2,
+            .dark-theme .section-title p {
+                color: #f8f9fa;
+            }
+            
+            .dark-theme .about-text h3 {
+                color: #f8f9fa;
+            }
+            
+            .dark-theme .skill-tag {
+                background-color: #333;
+                color: #ddd;
+            }
+            
+            .dark-theme .contact-info h3 {
+                color: #f8f9fa;
+            }
+            
+            .dark-theme .contact-icon {
+                background-color: #333;
+                color: #6c8eff;
+            }
+            
+            .dark-theme .social-link {
+                background-color: #333;
+                color: #6c8eff;
+            }
+            
+            .dark-theme .stat-item p {
+                color: rgba(255, 255, 255, 0.9);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
